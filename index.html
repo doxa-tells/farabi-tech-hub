@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farabi Tech Hub: технологии, которые выходят из лабораторий</title>
+<meta name="description" content="Farabi Tech Hub соединяет науку с задачами рынка: инкубатор, акселератор и лаборатории КазНУ в Алматы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Раскладка: сетка с видимыми линиями, по центру 3D-робот и труба, контент по бокам; крупные фото вместо текста */
+:root{--bg:#ffffff;--paper:#f6f5fb;--ink:#17142e;--ink2:#4a4668;--line:rgba(23,20,46,.14);--accent:#6c63ff;--accent2:#5348e0;--on:#ffffff;--glow:#b7a6ff;--night:#150d29;
+--display:"Microgramma FTH","Tektur","Arial Narrow",Impact,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+.vio{--paper:rgba(21,13,41,.14);--ink:#fff;--ink2:rgba(255,255,255,.86);--line:rgba(255,255,255,.3);--accent:#fff;--accent2:#e9e5ff;--on:#3d31e8;background:linear-gradient(135deg,#9a93ff 0%,#6c63ff 45%,#3d31e8 100%);color:var(--ink)}
+@font-face{font-family:"Microgramma FTH";src:url(fonts/microgramma-fth.ttf) format("truetype");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--mono);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:.95;text-transform:uppercase;text-wrap:balance}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px;min-width:0;position:relative}
+.kick{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sq{width:8px;height:8px;background:var(--accent);flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on);padding:12px 18px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:var(--night);border-color:var(--night);color:#fff;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--on)}
+.big{font-size:clamp(30px,6.6vw,100px);font-weight:900;letter-spacing:-.01em;padding:44px 0 18px;white-space:nowrap;overflow:hidden}.big span{display:inline-block}
+.rv{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.js .rv:not(.in){transform:translateY(28px);opacity:.35}
+canvas.gl{display:none;width:100%;height:100%}.gl canvas.gl{display:block}.gl .fb{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.loader{position:fixed;inset:0;z-index:100;background:var(--night);color:#edebfa;display:grid;place-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.loader.out{transform:translateY(-100%);visibility:hidden;pointer-events:none}
+html.loading{overflow:hidden}
+.loader b{font:900 clamp(30px,6.5vw,90px)/1 var(--display)}
+.loader i{display:block;height:3px;background:var(--accent);margin-top:14px;transform-origin:left;transform:scaleX(.04);transition:transform .35s ease-out}
+.loader span{display:block;font-size:11px;letter-spacing:.2em;margin-top:12px;color:var(--glow)}
+</style>
+<div class="loader" id="loader" aria-hidden="true"><div><b>FARABI/HUB</b><i id="ldBar"></i><span id="ldTxt">ЗАГРУЗКА · 0%</span></div></div>
+<noscript><style>.loader{display:none}</style></noscript>
+<script>
+/* шторка держится, пока не загрузятся шрифт, все фотографии и трёхмерная сцена */
+(function(){var d=document,root=d.documentElement,ld=d.getElementById('loader'),bar=d.getElementById('ldBar'),txt=d.getElementById('ldTxt'),t0=Date.now(),opened=false;
+  root.classList.add('loading');
+  function state(){var im=[].slice.call(d.images).filter(function(i){return i.getAttribute('src')}),n=im.length+2,k=0;
+    im.forEach(function(i){if(i.complete)k++});if(window.__fontOk)k++;if(window.__botReady||window.__botFail)k++;return {k:k,n:n,all:d.readyState==='complete'&&k>=n};}
+  function open(){if(opened)return;opened=true;bar.style.transform='scaleX(1)';txt.textContent='ГОТОВО · 100%';
+    setTimeout(function(){ld.classList.add('out');root.classList.remove('loading');window.dispatchEvent(new Event('fth:open'));},250);}
+  function tick(){if(opened)return;var s=state(),el=Date.now()-t0,pr=Math.min(.98,s.k/s.n);
+    bar.style.transform='scaleX('+Math.max(.04,pr)+')';txt.textContent='ЗАГРУЗКА · '+Math.round(pr*100)+'%';
+    if((s.all&&el>700)||el>12000)open();else setTimeout(tick,120);}
+  if(d.fonts&&d.fonts.load)d.fonts.load('700 20px "Microgramma FTH"').then(function(){window.__fontOk=1},function(){window.__fontOk=1});else window.__fontOk=1;
+  tick();})();
+</script>
+
+<!-- ============ ШАПКА ============ -->
+<style>
+header{position:fixed;top:10px;left:50%;z-index:50;max-width:1320px;width:calc(100% - 24px);transform:translate(-50%,0);transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s;border-radius:20px;background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px rgba(38,30,84,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+.hd{display:flex;align-items:center;gap:24px;height:60px}
+header .btn{border-radius:12px}
+.lang a{border-radius:8px}
+.logo{display:flex;align-items:center;gap:10px;font:700 12px/1 var(--display);letter-spacing:.04em}
+.logo svg{width:38px;height:37px}
+.logo small{display:block;font:500 9px/1 var(--mono);letter-spacing:.3em;margin-top:4px;color:var(--accent2)}
+nav{display:flex;gap:24px;margin-left:auto;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+nav a{position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after{transform:scaleX(1)}
+.lang{display:flex;gap:6px;font-size:11px}.lang a{padding:4px 6px;border:1px solid var(--line)}.lang a.on{background:var(--ink);color:var(--on);border-color:var(--ink)}
+header.hid{transform:translate(-50%,-150%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.5,0,.8,.4),opacity .3s,visibility 0s .45s}
+section[id],footer[id]{scroll-margin-top:84px}
+@media(max-width:1020px){nav{display:none}.lang{margin-left:auto}}
+@media(max-width:520px){.lang{display:none}.hd .btn{margin-left:auto}}
+</style>
+<header id="hdr" class="hid"><div class="wrap hd">
+  <a class="logo" href="#top" aria-label="Farabi Tech Hub">
+    <svg viewBox="110 106 292 284" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f86ff"/><stop offset="1" stop-color="#3d31e8"/></linearGradient><mask id="ln" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><rect x="232" y="346" width="48" height="60" rx="13" fill="#000"/></mask></defs><g mask="url(#ln)"><polygon points="256,148 152,346 360,346" fill="url(#lg)" stroke="url(#lg)" stroke-width="66" stroke-linejoin="round"/></g><polygon points="212,254 300,254 330,316 182,316" fill="#150d29" stroke="#150d29" stroke-width="20" stroke-linejoin="round"/><rect x="236" y="262" width="19" height="30" rx="9.5" fill="#fff"/><rect x="292" y="262" width="19" height="30" rx="9.5" fill="#fff"/></svg>
+    <span>FARABI TECH HUB<small>KAZNU</small></span>
+  </a>
+  <nav aria-label="Разделы"><a href="#hub">О хабе</a><a href="#programs">Резидентство</a><a href="#science">Наука</a><a href="#projects">Проекты</a><a href="#academy">Академия</a><a href="#contacts">Контакты</a></nav>
+  <div class="lang" aria-label="Язык"><a class="on" href="https://farabi.tech/">RU</a><a href="https://farabi.tech/kk">KK</a><a href="https://farabi.tech/en">EN</a></div>
+  <a class="btn" href="https://farabi.tech/apply">Оставить заявку </a>
+</div></header>
+
+<main id="top">
+
+<!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column}
+.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:max(48px,8vh);min-height:0}
+.hero h1{font-size:clamp(18px,2.3vw,34px);font-weight:900;letter-spacing:.035em;line-height:1.22;-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:14px;max-width:56ch;margin:12px 0 18px;color:var(--ink2)}
+.stage{position:relative;flex:1;width:100%;min-height:320px}
+.stage canvas{position:absolute;inset:0}
+.stage .fb{height:100%;max-height:420px;margin:0 auto;display:block}
+.partners{border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;z-index:2;background:var(--bg)}
+.partners div{display:grid;grid-template-columns:repeat(8,1fr);max-width:1320px;margin:0 auto;padding:0 20px}
+.partners span{height:70px;display:grid;place-items:center;min-width:0}
+.partners i{display:block;width:var(--w);height:var(--h);max-width:88%;background:var(--ink);opacity:.78;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .25s,opacity .25s}
+.partners span:hover i{background:var(--accent);opacity:1}
+@media(max-width:1000px){.partners div{grid-template-columns:repeat(4,1fr)}.partners span{height:62px}}
+@media(max-width:560px){.partners div{grid-template-columns:1fr 1fr}}
+</style>
+<section class="hero">
+  <div class="wrap hero-in">
+    <h1>Технологии, которые выходят <em>из лабораторий</em></h1>
+    <p class="lead">Farabi Tech Hub соединяет науку с задачами рынка.</p>
+    <a class="btn" href="https://farabi.tech/startups/apply">Стать резидентом <span aria-hidden="true">↗</span></a>
+    <div class="stage">
+      <canvas class="gl" id="gl1" aria-label="Трёхмерный робот-маскот с головой в форме буквы A"></canvas>
+      <svg class="fb" id="botSvg" viewBox="0 0 400 480" role="img" aria-label="Робот-маскот хаба с головой в форме буквы A">
+        <defs>
+          <linearGradient id="gV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a93ff"/><stop offset=".55" stop-color="#6c63ff"/><stop offset="1" stop-color="#4338c9"/></linearGradient>
+          <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d6d2ec"/></linearGradient>
+          <linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2057"/><stop offset="1" stop-color="#120a26"/></linearGradient>
+          <mask id="mA" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="480"><rect width="400" height="480" fill="#fff"/><rect x="170" y="236" width="60" height="70" rx="16" fill="#000"/></mask>
+        </defs>
+        <g id="bot">
+          
+          <rect x="186" y="258" width="28" height="36" rx="6" fill="#2a2057"/>
+          <g mask="url(#mA)">
+            <polygon points="200,72 96,246 304,246" fill="url(#gV)" stroke="url(#gV)" stroke-width="58" stroke-linejoin="round"/>
+            <polygon points="200,96 114,240 286,240" fill="url(#gW)" stroke="url(#gW)" stroke-width="24" stroke-linejoin="round"/>
+            <polygon points="200,112 178,150 222,150" fill="#6c63ff" stroke="#6c63ff" stroke-width="8" stroke-linejoin="round"/>
+            <polygon points="150,176 250,176 282,232 118,232" fill="url(#gN)" stroke="#120a26" stroke-width="12" stroke-linejoin="round"/>
+            <rect x="160" y="192" width="18" height="26" rx="7" fill="#c9bcff"/><rect x="222" y="192" width="18" height="26" rx="7" fill="#c9bcff"/>
+          </g>
+          <rect x="104" y="296" width="26" height="76" rx="13" fill="url(#gW)" stroke="#c9c5e2"/><circle cx="117" cy="382" r="13" fill="url(#gV)"/>
+          <rect x="270" y="296" width="26" height="76" rx="13" fill="url(#gW)" stroke="#c9c5e2"/><circle cx="283" cy="382" r="13" fill="url(#gV)"/>
+          <rect x="154" y="430" width="42" height="16" rx="8" fill="url(#gV)"/><rect x="204" y="430" width="42" height="16" rx="8" fill="url(#gV)"/>
+          <rect x="138" y="284" width="124" height="124" rx="40" fill="url(#gW)" stroke="#c9c5e2"/>
+          <rect x="164" y="310" width="72" height="48" rx="13" fill="url(#gN)"/>
+          <path d="M184 348 200 320l16 28" fill="none" stroke="#b7a6ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="partners" aria-label="Партнёры"><div>
+    <span role="img" aria-label="КазНУ им. аль-Фараби"><i style="--m:url(img/partners/kaznu.png);--w:32px;--h:36px"></i></span><span role="img" aria-label="Enactus Al-Farabi KazNU"><i style="--m:url(img/partners/enactus.png);--w:82px;--h:40px"></i></span><span role="img" aria-label="Technovation Girls Kazakhstan"><i style="--m:url(img/partners/technovation.png);--w:108px;--h:24px"></i></span><span role="img" aria-label="Be Woman Central Asia"><i style="--m:url(img/partners/bewoman.png);--w:94px;--h:23px"></i></span><span role="img" aria-label="Women in Tech Kazakhstan"><i style="--m:url(img/partners/wit.png);--w:60px;--h:35px"></i></span><span role="img" aria-label="Qazaq IT Community"><i style="--m:url(img/partners/qazaqit.png);--w:90px;--h:35px"></i></span><span role="img" aria-label="nunchi Academy"><i style="--m:url(img/partners/nunchi.png);--w:25px;--h:37px"></i></span><span role="img" aria-label="Шин-Лайн"><i style="--m:url(img/partners/shinline.png);--w:40px;--h:38px"></i></span>
+    
+  </div></div>
+</section>
+
+<!-- ============ ХАБ: капсула ============ -->
+<style>
+.h3{display:grid;grid-template-columns:1.75fr 1fr;border-left:1px solid var(--line)}
+@media(max-width:860px){.h3{grid-template-columns:1fr}}
+.hub .h3{align-items:stretch}
+@media(min-width:861px){.hub .h3{min-height:300vh;border-left:0}.hub .h3>*{border-right:0!important}.hub .col{padding-top:85vh;border-left:1px solid var(--line);border-right:1px solid var(--line)!important;position:relative;z-index:2}.tube-stick{will-change:transform}.hub .col:last-child .card{flex:1;justify-content:flex-end;padding-bottom:40px}}
+.hub .h3>*{border-right:1px solid var(--line)}
+.hub h2{font-size:clamp(18px,1.9vw,28px);line-height:1.08}
+.col{display:flex;flex-direction:column}.col .cell{border-right:0}
+.tube-stick{position:sticky;top:76px;height:calc(100svh - 76px);max-height:820px}
+@media(min-width:861px){.tube-stick{margin:0 8% 0 16%}}
+.tube-stick canvas{position:absolute;inset:0}
+.tube-stick .fb{position:absolute;left:50%;top:50%;width:60%;transform:translate(-50%,-50%)}
+.pct{position:absolute;left:22px;right:22px;top:18px;z-index:3;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 16px}
+.pct b{font:700 clamp(16px,1.7vw,24px)/1 var(--display);text-transform:uppercase}
+.pct span.n{font:700 clamp(16px,1.7vw,24px)/1 var(--display)}
+.pct i{grid-column:1/-1;height:3px;background:var(--line);display:block;position:relative;overflow:hidden}
+.pct i u{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .25s linear}
+.pct small{grid-column:1/-1;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.card{background:var(--paper);min-height:180px;display:flex;flex-direction:column;gap:10px;transition:background .3s,color .3s}
+.card .n{display:flex;justify-content:space-between;font-size:11px}
+.card h3{font-size:15px;line-height:1.15;margin-top:auto}
+.card .ic{width:clamp(84px,8.5vw,124px);height:auto;margin-top:auto;overflow:visible;color:var(--ink);transition:color .3s}.card .ic+h3{margin-top:16px}.card:hover .ic{color:#edebfa}.card:hover .ic [fill="var(--paper)"]{fill:var(--night)}
+.ic .spin{transform-box:view-box;transform-origin:60px 60px;animation:icspin 18s linear infinite}@keyframes icspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ic .spin{animation:none}}
+.card p{color:var(--ink2);font-size:12px;transition:color .3s}
+.card:hover{background:var(--night);color:#edebfa}.card:hover p{color:#a79ec9}
+@media(max-width:860px){.tube-stick{position:relative;top:0;height:520px}.hub .h3>*{border-bottom:1px solid var(--line)}}
+</style>
+<section class="hub" id="hub"><div class="wrap"><div class="h3">
+  <div style="position:relative"><div class="tube-stick">
+    <canvas class="gl" id="gl2" aria-hidden="true"></canvas>
+    <svg class="fb" viewBox="0 0 400 480" aria-hidden="true"><use href="#bot"/></svg>
+    <div class="pct"><b id="pstage">Инкубация</b><span class="n"><span id="pct">00</span>%</span><i><u id="pbar"></u></i></div>
+  </div></div>
+  <div class="col">
+    <a class="cell card rv" href="https://farabi.tech/startups"><div class="n"><i class="sq"></i><span>01</span></div><svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><circle class="spin" cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1" stroke-dasharray="2 9" opacity=".45" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M22 98 60 32 98 98" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M38 98 60 60 82 98" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M51 98 60 82 69 98" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M60 10 68 24H52Z" fill="var(--accent)"/><path d="M12 70v18M108 70v18M4 80v8M116 80v8" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><h3>Акселератор и инкубатор</h3><p>От прототипа до продаж: менторы, эксперты, пилоты.</p></a>
+    <a class="cell card rv" href="https://farabi.tech/business"><div class="n"><i class="sq"></i><span>02</span></div><svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><path class="spin" d="M60 6 106.8 33V87L60 114 13.200 87V33Z" stroke="currentColor" stroke-width="1" stroke-dasharray="2 9" opacity=".45" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M60 26 92 82H28Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M60 26V52M92 82 70 69M28 82 50 69" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="49" y="52" width="22" height="22" rx="4" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="56" y="59" width="8" height="8" rx="1.5" fill="var(--accent)"/><circle cx="60" cy="26" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/><circle cx="92" cy="82" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/><circle cx="28" cy="82" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/></svg><h3>Корпоративные решения</h3><p>Обучение, автоматизация, R&amp;D. Пилот за 4–6 недель.</p></a>
+    <a class="cell card rv" href="https://farabi.tech/science"><div class="n"><i class="sq"></i><span>03</span></div><svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="62" rx="54" ry="20" transform="rotate(-30 60 62)" stroke="currentColor" stroke-width="1.6" opacity=".7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><ellipse cx="60" cy="62" rx="54" ry="20" transform="rotate(30 60 62)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M60 34 84 78H36Z" stroke="currentColor" stroke-width="2.4" fill="var(--paper)" stroke-linejoin="round"/><path d="M50 78 60 60 70 78" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><g class="spin"><circle cx="107" cy="35" r="4.5" fill="var(--accent)"/></g><circle cx="13" cy="35" r="3" fill="currentColor"/></svg><h3>Наука и лаборатории</h3><p>Оборудование КазНУ: один контакт, один счёт.</p></a>
+    <a class="cell card rv" href="https://farabi.tech/investors"><div class="n"><i class="sq"></i><span>04</span></div><svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><circle class="spin" cx="56" cy="64" r="48" stroke="currentColor" stroke-width="1" stroke-dasharray="2 9" opacity=".45" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="56" cy="64" r="36" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="56" cy="64" r="28" stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M40 80 56 48 72 80" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M49 80 56 67 63 80" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M84 32 108 8M92 8h16v16" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><h3>Инвесторам</h3><p>Отобранные команды, демо-дни, дайджест дил-флоу.</p></a>
+  </div>
+</div></div></section>
+
+<!-- ============ ДЛЯ КОГО: четыре блока ============ -->
+<style>
+.aud{padding:clamp(56px,8vw,110px) 0 clamp(48px,7vw,96px)}
+.aud h2{font-size:clamp(22px,3.2vw,46px);font-weight:900;line-height:1.08;margin-bottom:clamp(28px,4vw,52px)}
+.aud h2 em{font-style:normal;color:var(--accent)}
+.aud4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-right:0}
+.aud4 a{display:flex;flex-direction:column;gap:12px;min-height:250px;padding:24px;border-right:1px solid var(--line);background:var(--paper);transition:background .3s,color .3s}
+.aud4 .n{display:flex;justify-content:space-between;font-size:11px}
+.aud4 h3{font-size:clamp(17px,1.7vw,24px);margin-top:auto}
+.aud4 p{color:var(--ink2);font-size:12.5px;line-height:1.55;transition:color .3s}
+.aud4 u{text-decoration:none;font-size:12px;color:var(--accent);transition:color .3s}
+.aud4 a:hover{background:var(--accent);color:var(--on)}.aud4 a:hover p,.aud4 a:hover u{color:var(--on)}
+@media(max-width:900px){.aud4{grid-template-columns:1fr 1fr}.aud4 a{border-bottom:1px solid var(--line);min-height:200px}.aud4{border-bottom:0}}
+@media(max-width:520px){.aud4{grid-template-columns:1fr}.aud4 a{min-height:0}}
+</style>
+<section class="aud" id="who"><div class="wrap">
+  <h2 class="rv">От идеи <em>до компании</em><br>От задачи <em>до решения</em></h2>
+  <div class="aud4">
+    <a class="rv" href="https://farabi.tech/learn"><div class="n"><i class="sq"></i><span>01</span></div><h3>Студент</h3><p>Курсы, хакатоны и первая команда.</p><u>курсы →</u></a>
+    <a class="rv" href="https://farabi.tech/startups/apply"><div class="n"><i class="sq"></i><span>02</span></div><h3>Стартап</h3><p>Резидентство, менторы и пилоты с компаниями.</p><u>резидентство →</u></a>
+    <a class="rv" href="https://farabi.tech/market/post"><div class="n"><i class="sq"></i><span>03</span></div><h3>Компания</h3><p>Задача бизнеса встречается с научным решением.</p><u>задача →</u></a>
+    <a class="rv" href="https://farabi.tech/investors"><div class="n"><i class="sq"></i><span>04</span></div><h3>Инвестор</h3><p>Отобранные команды и демо-дни.</p><u>проекты →</u></a>
+  </div>
+</div></section>
+
+<!-- ============ КАМПУС: фото во всю ширину ============ -->
+<style>
+.cimg{height:min(74vh,620px);min-height:320px;overflow:hidden;background:var(--night)}
+.cimg img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.cinfo{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;align-items:end;padding:30px 0 34px;border-bottom:1px solid var(--line)}
+.cinfo h2{font-size:clamp(22px,3vw,44px);font-weight:900}
+.cinfo p{margin-top:12px;color:var(--ink2);font-size:13px}
+.cstats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cstats strong{display:block;font:900 clamp(17px,2.3vw,34px)/1 var(--display);white-space:nowrap}
+.cstats span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+@media(max-width:800px){.cinfo{grid-template-columns:1fr}}
+</style>
+<section id="campus">
+  <div class="cimg"><img src="img/campus.jpg" srcset="img/m/campus.jpg 820w, img/campus.jpg 1600w" sizes="(max-width:900px) 66vw, 100vw" alt="Вид с воздуха на кампус КазНУ и горы, отмечено расположение Farabi Hub" decoding="async" data-zoom></div>
+  <div class="wrap"><div class="cinfo">
+    <div><h2>Хаб в кампусе КазНУ</h2><p>Алматы, пр. аль-Фараби, 71/20</p></div>
+    <div class="cstats">
+      <div><strong><b data-count="5135">5135</b> м<sup style="font-size:.55em">2</sup></strong><span>площадка</span></div>
+      <div><strong data-count="12">12</strong><span>лабораторий и центров</span></div>
+      <div><strong data-count="25">25</strong><span>приборов в парке</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ РЕЗИДЕНТСТВО ============ -->
+<style>
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-bottom:24px}
+.arrows{display:flex}
+.arrows button{width:48px;height:48px;border:1px solid var(--ink);background:transparent;font:500 18px var(--mono);cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.arrows button+button{border-left:0}.arrows button:hover{background:var(--ink);color:var(--on)}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:1px solid var(--line);border-right:0;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.step{flex:1 0 min(300px,82vw);scroll-snap-align:start;border-right:1px solid var(--line);padding:24px;background:var(--paper);min-height:260px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.step .num{font:900 46px/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--ink);transition:color .3s}
+.step:hover .num{color:var(--accent);-webkit-text-stroke-color:var(--accent)}
+.step h3{font-size:17px;margin-top:auto}
+.step p{color:var(--ink2);font-size:13px}
+.band{position:relative;height:clamp(220px,34vw,440px);overflow:hidden;margin-bottom:28px;border-radius:20px}
+.band img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.band:hover img{transform:scale(1.04)}
+.band span{position:absolute;left:16px;bottom:14px;background:var(--paper);padding:5px 9px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.flow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:22px 0 64px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.flow b{border:1px solid var(--ink);padding:6px 10px;font-weight:500}
+.flow b:last-of-type{background:var(--accent);border-color:var(--accent);color:var(--on)}
+</style>
+<section id="programs" class="vio"><div class="wrap">
+  <h2 class="big"><span>Резидентство</span></h2>
+  <div class="band rv"><img src="img/super.jpg" srcset="img/m/super.jpg 820w, img/super.jpg 1600w" sizes="(max-width:900px) 66vw, 100vw" alt="Суперкомпьютерный центр Farabi за стеклянной стеной" decoding="async"></div>
+  <div class="sec-head">
+    <p style="color:var(--ink2);max-width:46ch">Программы бесплатны для отобранных команд. Набор открыт.</p>
+    <div class="arrows"><button type="button" id="prev" aria-label="Назад">←</button><button type="button" id="next" aria-label="Вперёд">→</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Программы хаба">
+    <article class="step"><span class="num">01</span><h3>Инкубатор</h3><p>От идеи до прототипа.</p></article>
+    <article class="step"><span class="num">02</span><h3>Акселератор</h3><p>От прототипа до продаж.</p></article>
+    <article class="step"><span class="num">03</span><h3>Хакатоны</h3><p>48 часов на реальных задачах.</p></article>
+    <article class="step"><span class="num">04</span><h3>Место за долю</h3><p>Резидентство для сильных команд.</p></article>
+  </div>
+  <p class="flow"><span>Отбор:</span><b>Заявка</b>→<b>Досье от ИИ</b>→<b>Скоринг</b>→<b>Шорт-лист</b>→<b>Решение человека</b></p>
+</div></section>
+
+<!-- ============ НАУКА: фото лабораторий ============ -->
+<style>
+.sci{background:var(--night);color:#edebfa}
+.sci-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:56px 0 28px}
+.sci h2{font-size:clamp(26px,4.4vw,66px);font-weight:900;max-width:14ch}
+.sci-head p{color:#a79ec9;max-width:36ch}
+.tiles{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px 20px}
+.tile{display:flex;flex-direction:column;gap:14px}
+.tile.tall{grid-row:span 2}
+.tile .im{display:block;overflow:hidden;border-radius:16px;aspect-ratio:16/10;background:#0d0720}
+.tile.tall .im{flex:1;aspect-ratio:auto;min-height:320px}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.05)}
+.cap{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.cap b{font:700 11px var(--display);color:var(--glow);letter-spacing:.1em}
+.cap h3{font-size:16px;color:#fff}
+.cap p{grid-column:2;font-size:12px;color:#a79ec9}
+@media(max-width:900px){.tiles{grid-template-columns:1fr}.tile.tall{grid-row:auto}.tile.tall .im{aspect-ratio:16/10;min-height:0}}
+</style>
+<section class="sci" id="science"><div class="wrap">
+  <div class="sci-head">
+    <div><h2>Лаборатории для бизнеса</h2></div>
+    <div><p>Приносите задачу. Договор подписывает хаб, работу выполняет лаборатория КазНУ.</p><p style="margin-top:18px"><a class="btn" href="https://farabi.tech/science">Описать задачу </a></p></div>
+  </div>
+  <div class="tiles">
+    <a class="tile tall rv" href="https://farabi.tech/science"><span class="im"><img src="img/kuka.jpg" srcset="img/m/kuka.jpg 820w, img/kuka.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Промышленный робот-манипулятор на учебном стенде" decoding="async"></span><div class="cap"><b>01</b><h3>Робототехника</h3><p>Инженерный центр и институт с Jiangsu Huibo Robotics.</p></div></a>
+    <a class="tile rv" href="https://farabi.tech/science"><span class="im"><img src="img/space.jpg" srcset="img/m/space.jpg 820w, img/space.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Выставочный зал с макетами спутников и дронами" decoding="async"></span><div class="cap"><b>02</b><h3>Космос и ДЗЗ</h3><p>Спутниковые данные и дистанционное зондирование.</p></div></a>
+    <a class="tile rv" href="https://farabi.tech/science"><span class="im"><img src="img/lab.jpg" srcset="img/m/lab.jpg 820w, img/lab.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Лаборатория с манипуляторами, стендами и двумя роботами-собаками" decoding="async"></span><div class="cap"><b>03</b><h3>ИИ и данные</h3><p>Языковые модели, прикладной ИИ, вычисления.</p></div></a>
+    <a class="tile rv" href="https://farabi.tech/science"><span class="im"><img src="img/drones.jpg" srcset="img/m/drones.jpg 820w, img/drones.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Белый зал с дронами на подиумах" decoding="async"></span><div class="cap"><b>04</b><h3>Дроны</h3><p>Совместная казахстанско-китайская лаборатория.</p></div></a>
+    <a class="tile rv" href="https://farabi.tech/science"><span class="im"><img src="img/huibo.jpg" srcset="img/m/huibo.jpg 820w, img/huibo.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Сотрудник у учебного робота-манипулятора в цифровой мастерской" decoding="async"></span><div class="cap"><b>05</b><h3>Цифровая мастерская</h3><p>Учебные стенды и манипуляторы Huibo Robotics.</p></div></a>
+  </div>
+  <div style="height:64px"></div>
+</div></section>
+
+<!-- ============ ПРОЕКТЫ: карточки с картинками ============ -->
+<style>
+.proj{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.p{grid-column:span 2;padding:14px 14px 0;display:flex;flex-direction:column;overflow:hidden;background:var(--paper)}
+.p.wide{grid-column:span 3}
+.ph{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:var(--night);color:#fff;display:grid;place-items:center}
+.p.wide .ph{aspect-ratio:16/9}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.p:hover .ph img{transform:scale(1.06)}
+.ph.slot{background:repeating-linear-gradient(135deg,#1c1136 0 14px,#231647 14px 28px)}
+.ph.slot b{font:900 clamp(26px,3.8vw,54px)/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--glow);transition:color .4s}
+.p:hover .ph.slot b{color:#fff;-webkit-text-stroke-color:#fff}
+.ph small{position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#cfc9ea}
+.tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--paper);color:var(--ink);padding:4px 8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.go{position:absolute;right:14px;top:14px;z-index:2;width:34px;height:34px;border-radius:10px;font-style:normal;background:var(--accent);color:var(--on);display:grid;place-items:center;transition:transform .3s}
+.p:hover .go{transform:rotate(45deg)}
+.pt{padding:16px 6px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.pt h3{font-size:16px}
+.pt span{font-size:12px;color:var(--ink2);text-align:right}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.p,.p.wide{grid-column:auto}}
+</style>
+<section class="proj" id="projects"><div class="wrap">
+  <h2 class="big"><span>Проекты</span></h2>
+  <div class="pgrid">
+    <a class="cell p wide rv" href="https://farabi.tech/projects/tiger-robotics"><div class="ph"><i class="go">↗</i><img src="img/p-tiger.jpg" srcset="img/m/p-tiger.jpg 820w, img/p-tiger.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Четырёхколёсная беспилотная платформа с лидаром на испытаниях, рядом инженер с ноутбуком" decoding="async"></div><div class="pt"><h3>Tiger Robotics</h3><span>UGV-платформа с лидаром</span></div></a>
+    <a class="cell p wide rv" href="https://farabi.tech/projects"><div class="ph"><i class="go">↗</i><img src="img/p-bilim.jpg" srcset="img/m/p-bilim.jpg 820w, img/p-bilim.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Школьница вечером готовится к экзамену с телефоном и тетрадью" decoding="async"></div><div class="pt"><h3>bilimforall</h3><span>ЕНТ, IELTS, SAT с ИИ-репетитором</span></div></a>
+    <a class="cell p rv" href="https://farabi.tech/projects/vision-ai"><div class="ph"><i class="go">↗</i><img src="img/p-vision.jpg" srcset="img/m/p-vision.jpg 820w, img/p-vision.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Офтальмолог изучает снимок глазного дна на мониторе" decoding="async"></div><div class="pt"><h3>Vision AI</h3><span>анализ снимков глазного дна</span></div></a>
+    <a class="cell p rv" href="https://farabi.tech/projects/qmj"><div class="ph"><i class="go">↗</i><img src="img/p-qmj.jpg" srcset="img/m/p-qmj.jpg 820w, img/p-qmj.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Учительница в пустом классе составляет план урока на ноутбуке" decoding="async"></div><div class="pt"><h3>QMJ</h3><span>планы уроков за минуты</span></div></a>
+    <a class="cell p rv" href="https://farabi.tech/projects"><div class="ph"><i class="go">↗</i><img src="img/p-bio.jpg" srcset="img/m/p-bio.jpg 820w, img/p-bio.jpg 1600w" sizes="(max-width:900px) 66vw, 50vw" alt="Тонкий сенсор-пластырь на плече, человек смотрит показания в телефоне" decoding="async"></div><div class="pt"><h3>Biopatch</h3><span>умный пластырь при диабете</span></div></a>
+  </div>
+  <p style="padding:26px 0 56px"><a class="btn" href="https://farabi.tech/startups/apply">Постройте свой проект здесь </a></p>
+</div></section>
+
+<!-- ============ АКАДЕМИЯ + ВОПРОСЫ ============ -->
+<style>
+.two{display:grid;grid-template-columns:1fr 1.6fr;border:1px solid var(--line);border-right:0}
+#academy{padding:clamp(72px,10vw,140px) 0 0}#faq{padding:clamp(72px,10vw,140px) 0 clamp(72px,10vw,140px)}
+.two h2{font-size:clamp(20px,2.3vw,34px);line-height:1.05;margin:0 0 22px}
+.course{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s,color .25s}
+.course:hover{background:var(--accent);color:var(--on);padding-left:36px}
+.course b{font:700 13px var(--display)}
+.course h4{font:700 13px/1.25 var(--display);text-transform:uppercase}
+.course span{font-size:11px;white-space:nowrap}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;padding:20px 24px;font:700 13px/1.25 var(--display);text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;width:30px;height:30px;flex:none;border:1px solid var(--ink);display:grid;place-items:center;font:500 16px var(--mono);transition:transform .3s,background .3s,color .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--accent);color:var(--on);border-color:var(--accent)}
+details p{padding:0 24px 22px;color:var(--ink2);max-width:58ch}
+@media(max-width:900px){.two{grid-template-columns:1fr}.course{grid-template-columns:34px 1fr}.course span{grid-column:2}}
+</style>
+<section id="academy"><div class="wrap"><div class="two">
+  <div class="cell" style="border-bottom:0"><h2>Бесплатные курсы с сертификатом</h2><a class="btn" href="https://farabi.tech/learn">Все курсы </a></div>
+  <div style="border-right:1px solid var(--line)">
+    <a class="course" href="https://farabi.tech/learn"><b>01</b><h4>Как стать резидентом хаба</h4><span>5 уроков</span></a>
+    <a class="course" href="https://farabi.tech/learn"><b>02</b><h4>Инвестиции с нуля</h4><span>6 уроков</span></a>
+    <a class="course" href="https://farabi.tech/learn" style="border-bottom:0"><b>03</b><h4>ИИ-инструменты для команды</h4><span>6 уроков</span></a>
+  </div>
+</div></div></section>
+
+<section id="faq"><div class="wrap"><div class="two">
+  <div class="cell" style="border-bottom:0"><h2>Коротко о главном</h2></div>
+  <div style="border-right:1px solid var(--line)">
+    <details open><summary>Нужен готовый продукт?</summary><p>Нет. Инкубатор берёт идеи, акселератор берёт прототипы.</p></details>
+    <details><summary>Сколько стоит участие?</summary><p>Программы бесплатны для отобранных команд.</p></details>
+    <details style="border-bottom:0"><summary>Кто принимает решение?</summary><p>Человек. ИИ собирает досье и делает первичный скоринг.</p></details>
+  </div>
+</div></div></section>
+
+</main>
+
+<!-- ============ ФИНАЛ ============ -->
+<style>
+footer{background:var(--night);color:#edebfa;overflow:hidden;position:relative}
+.fin{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:30px;padding:64px 0 36px}
+.fin h2{font-size:clamp(34px,6.6vw,100px);font-weight:900}
+.fin h2 em{font-style:normal;color:var(--accent)}
+.fin img,.fin svg{width:min(100%,300px);justify-self:end}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-top:1px solid rgba(237,235,250,.16);padding:26px 0}
+.fgrid h5{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.7;margin-bottom:12px}
+.fgrid a,.fgrid p{display:block;font-size:13px;color:#fff;margin-bottom:8px}
+.fgrid a:hover{color:#fff}
+.copy{padding:18px 0;font-size:11px;color:rgba(255,255,255,.75);border-top:1px solid rgba(237,235,250,.16)}
+@media(max-width:900px){.fin,.fgrid{grid-template-columns:1fr}.fin img,.fin svg{justify-self:start}}
+</style>
+<footer id="contacts"><div class="wrap">
+  <div class="fin">
+    <div><h2 style="margin:0 0 28px">Готовы <em>начать?</em></h2><a class="btn" href="https://farabi.tech/apply">Оставить заявку </a></div>
+    <img id="botShot" alt="" hidden><svg id="botShotFb" viewBox="0 0 400 480" aria-hidden="true"><use href="#bot"/></svg>
+  </div>
+  <div class="fgrid">
+    <div><h5>Контакты</h5><p>+7 707 863 07 05</p><p>farabitechhub@gmail.com</p><p>Алматы, пр. аль-Фараби, 71/20</p></div>
+    <div><h5>Направления</h5><a href="https://farabi.tech/startups">Акселератор</a><a href="https://farabi.tech/business">Корпорациям</a><a href="https://farabi.tech/market">Маркет</a><a href="https://farabi.tech/science">Наука</a></div>
+    <div><h5>Хаб</h5><a href="https://farabi.tech/about">О хабе и команда</a><a href="https://farabi.tech/news">Новости</a><a href="https://farabi.tech/events">Мероприятия</a><a href="https://farabi.tech/talent">Студентам</a></div>
+  </div>
+  <div class="copy">© 2026 ТОО «Farabi Tech Hub» · концепт редизайна</div>
+</div></footer>
+<!-- ============ СКРУГЛЕНИЯ: форма как у буквы «О» в Microgramma ============ -->
+<style>
+:root{--r:28px;--rm:18px;--rs:12px}
+.cell{border:0}
+.btn,header .btn{border-radius:var(--rs)}
+.lang a{border-radius:9px}
+.sq{border-radius:3px}
+.loader i,.pct i{border-radius:3px}
+nav a::after{border-radius:2px}
+.partners{border:0;background:none;padding:0 20px 14px}
+.partners div{background:var(--paper);border-radius:var(--r);padding:0 10px;max-width:1280px}
+.hub .col{border:0!important;gap:16px;padding-bottom:16px}
+.hub .col .card{border-radius:var(--r)}
+.hub .h3>*{border-bottom:0!important}
+.aud4{border:0;gap:16px}.aud4 a{border:0!important;border-radius:var(--r)}
+.cimg{width:calc(100% - 40px);max-width:1280px;margin:0 auto;border-radius:var(--r)}
+.cinfo{border-bottom:0}
+#programs,.proj{margin:0 12px;border-radius:40px}
+.sci{background:transparent;color:var(--ink);padding-top:clamp(20px,4vw,56px)}.sci-head p{color:var(--ink2)}.cap h3{color:var(--ink)}.cap p{color:var(--ink2)}.cap b{color:var(--accent)}.tile .im{background:var(--paper)}
+.proj{--paper:#21173f;--ink:#edebfa;--ink2:#a79ec9;--line:rgba(237,235,250,.16);background:var(--night);color:var(--ink);margin-top:clamp(24px,4vw,56px)}.proj .btn:hover{background:#fff;border-color:#fff;color:var(--night)}
+#programs{margin-top:clamp(40px,6vw,80px)}
+.band{border-radius:var(--r)}
+.arrows{gap:8px}.arrows button{border-radius:var(--rs)}.arrows button+button{border-left:1px solid var(--ink)}
+.rail{border:0;gap:14px;border-radius:var(--r)}
+.step{border:0;border-radius:var(--r)}
+.flow b{border-radius:10px}
+.proj{border:0}
+.pgrid{border:0;gap:16px}
+.p{border-radius:var(--r)}.ph{border-radius:var(--rm)}.go{border-radius:11px}
+.tile .im{border-radius:var(--r)}
+.two{border:0;gap:16px}
+.two>.cell{background:var(--paper);border-radius:var(--r)}
+.two>div:last-child{border:0!important;display:flex;flex-direction:column;gap:10px}
+.course,details{border:0!important;border-radius:var(--rm);background:var(--paper)}
+.course{flex:1}
+details summary{border-radius:var(--rm)}
+summary::after{border-radius:10px}
+footer{margin:0 12px 12px;border-radius:40px}
+/* телефон: капсула закреплена сверху, карточки проходят под ней, как на компьютере */
+@media(max-width:860px){
+  .hub .h3>div:first-child{position:sticky!important;top:0;z-index:3;background:var(--bg);padding-top:66px;box-shadow:0 18px 22px -14px rgba(23,20,46,.16)}
+  .tube-stick{height:42svh;min-height:280px;max-height:420px}
+  .h3{border-left:0}.hub .h3>*{border-right:0!important}
+  .pct{top:6px}
+  .hub .col{padding-top:16px}
+  .fgrid a{padding:9px 0;margin-bottom:0}
+  .lang a{padding:9px 10px}
+}
+@media(max-width:700px){:root{--r:22px;--rm:15px}#programs,.proj,footer{margin-left:6px;margin-right:6px;border-radius:28px}}
+/* там, где браузер умеет суперэллипс, углы становятся ровно как у «О»: плавный переход без излома */
+@supports (corner-shape:squircle){
+  :root{--r:40px;--rm:26px;--rs:17px}
+  header,.btn,.lang a,.partners div,.card,.aud4 a,.cimg,#programs,.proj,.band,.arrows button,.rail,.step,.flow b,.p,.ph,.go,.tile .im,.two>.cell,.course,details,details summary,summary::after,footer{corner-shape:superellipse(1.7)}
+  header{border-radius:28px}#programs,.proj,footer{border-radius:56px}
+}
+</style>
+
+
+<script src="three.min.js"></script>
+<script src="RoomEnvironment.js"></script>
+<script src="robot.js"></script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el);});
+
+  var co = new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; co.unobserve(e.target);
+    var el=e.target, to=+el.dataset.count, t0=performance.now(), d=1400; if(reduce) return;
+    (function tick(t){var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k).toLocaleString('ru-RU');if(k<1)requestAnimationFrame(tick);})(t0);
+  });},{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el);});
+
+  var rail=document.getElementById('rail');
+  function mv(d){rail.scrollBy({left:d*320,behavior:reduce?'auto':'smooth'});}
+  document.getElementById('prev').addEventListener('click',function(){mv(-1);});
+  document.getElementById('next').addEventListener('click',function(){mv(1);});
+  rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1);});
+
+
+  /* шапка: на первом экране спрятана, появляется, как только страницу начали прокручивать */
+  (function(){var hd=document.getElementById('hdr');if(!hd)return;
+    function upd(){hd.classList.toggle('hid',scrollY<=24);}
+    addEventListener('scroll',upd,{passive:true});upd();})();
+  var pars=[].slice.call(document.querySelectorAll('[data-par]')), zoom=document.querySelector('[data-zoom]');
+  var tick=false;
+  function onScroll(){
+    if(tick||reduce) return; tick=true;
+    requestAnimationFrame(function(){
+      tick=false; var vh=innerHeight;
+      pars.forEach(function(el){var b=el.getBoundingClientRect();var off=Math.max(-140,Math.min(140,(b.top+b.height/2-vh/2)*parseFloat(el.dataset.par)));el.firstElementChild.style.transform='translateX('+off+'px)';});
+      if(zoom){var z=zoom.parentNode.getBoundingClientRect(), k=Math.max(0,Math.min(1,(vh-z.top)/(vh+z.height)));zoom.style.transform='scale('+(1.1-k*.1)+')';}
+
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
