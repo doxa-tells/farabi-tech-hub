@@ -95,7 +95,7 @@ section[id],footer[id]{scroll-margin-top:84px}
 <!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
 <style>
 .hero{min-height:100svh;display:flex;flex-direction:column}
-.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:max(48px,8vh);min-height:0}
+.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:max(72px,15vh);min-height:0}
 .hero h1{font-size:clamp(18px,2.3vw,34px);font-weight:900;letter-spacing:.035em;line-height:1.22;-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lead{font-size:14px;max-width:56ch;margin:12px 0 18px;color:var(--ink2)}
@@ -230,7 +230,7 @@ section[id],footer[id]{scroll-margin-top:84px}
 @media(max-width:800px){.cinfo{grid-template-columns:1fr}}
 </style>
 <section id="campus">
-  <div class="cimg"><img src="img/campus.jpg" srcset="img/m/campus.jpg 820w, img/campus.jpg 1600w" sizes="(max-width:900px) 66vw, 100vw" alt="Вид с воздуха на кампус КазНУ и горы, отмечено расположение Farabi Hub" decoding="async" data-zoom></div>
+  <div class="cimg"><img src="img/campus.jpg" srcset="img/m/campus.jpg 820w, img/campus.jpg 2000w" sizes="(max-width:900px) 66vw, 100vw" alt="Вид с воздуха на кампус КазНУ и горы, отмечено расположение Farabi Hub" decoding="async" data-zoom></div>
   <div class="wrap"><div class="cinfo">
     <div><h2>Хаб в кампусе КазНУ</h2><p>Алматы, пр. аль-Фараби, 71/20</p></div>
     <div class="cstats">
@@ -455,6 +455,7 @@ footer{margin:0 12px 12px;border-radius:40px}
 .aud4 h3{font-size:clamp(15px,1.35vw,19px)}
 /* телефон: блок «для кого» стоит отдельной плашкой, не сливается с карточками капсулы */
 @media(max-width:860px){
+  .hero-in{padding-top:max(58px,9vh)}
   .hub{padding-bottom:28px}
   .aud{margin:44px 6px 0;padding:44px 0 26px;background:#ecebff;border-radius:28px}
   .aud .wrap{padding:0 16px}

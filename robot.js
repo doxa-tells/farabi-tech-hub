@@ -160,14 +160,14 @@
 
   /* первый экран: голова-машина на постаменте */
   var h1 = buildHead(M.frameV), root1 = new T.Group();
-  h1.g.position.y = 1.0; h1.g.scale.setScalar(1.12);
+  h1.g.position.y = .8; h1.g.scale.setScalar(1.12);
   root1.add(h1.g);
   var HY = -1.62;                                          // люк: отдельный объект заметно ниже головы
   root1.add(mesh(new T.CylinderGeometry(1.5, 1.62, .26, 96), M.dark, 0, HY - .13, 0));
   root1.add(mesh(new T.CylinderGeometry(1.66, 1.7, .1, 96), M.steel, 0, HY - .2, 0));
   var hole1 = mesh(new T.CircleGeometry(1.18, 72), M.dark, 0, HY + .002, 0); hole1.rotation.x = -Math.PI / 2; root1.add(hole1);
   var ring1 = mesh(new T.TorusGeometry(1.22, .035, 12, 96), M.glowV, 0, HY + .01, 0); ring1.rotation.x = Math.PI / 2; root1.add(ring1);
-  root1.position.y = -.1; S1.sc.add(root1);
+  root1.scale.setScalar(.8); root1.position.y = .22; S1.sc.add(root1);   // голова и люк меньше и ближе друг к другу
 
   /* капсула-инкубатор: стекло с преломлением, стальные пояса, свет снизу, пузырьки */
   var h2 = buildHead(), body = buildBody(), bot = new T.Group(), coin = buildCoin(), cap = new T.Group();
@@ -251,7 +251,7 @@
       var sink = ease(hs);                                   // при скролле голова проваливается в постамент
       h1.g.rotation.y = ry * (1 - sink) + spin + sink * sink * Math.PI * 5;   // закручивается всё быстрее
       h1.g.rotation.x = rx * (1 - sink); h1.g.rotation.z = Math.sin(sink * Math.PI) * .25;
-      h1.g.position.y = (1.0 + Math.sin(t * 1.3) * .06) * (1 - sink) + (HY - .2) * sink;
+      h1.g.position.y = (.8 + Math.sin(t * 1.3) * .06) * (1 - sink) + (HY - .2) * sink;
       h1.g.scale.setScalar(Math.max(.001, 1.12 * (1 - .93 * sink)));
       ring1.material.emissiveIntensity = 2.2 + sink * 4; ring1.scale.setScalar(1 + .04 * Math.sin(t * 3) * (1 - sink));
       S1.r.render(S1.sc, S1.cam);
