@@ -1,0 +1,366 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ALFA: креативный центр на базе Farabi Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>@font-face{font-family:"Microgramma FTH";src:url(/fonts/microgramma-fth.ttf);font-display:swap}
+html,body{margin:0;height:100%;background:#0b0716;overflow:hidden}*{box-sizing:border-box}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:block;opacity:0;visibility:hidden;transition:opacity .35s}
+section.on{opacity:1;visibility:visible}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:10px;font:500 13px "JetBrains Mono",monospace;color:#b7a6ff;opacity:.0;transition:opacity .25s}
+body:hover #nav,#nav.show{opacity:.9}#nav button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer}#nav span{align-self:center;min-width:64px;text-align:center}
+@media print{html,body{overflow:visible;height:auto}#stage{position:static;transform:none!important}section{position:relative;opacity:1;visibility:visible;page-break-after:always}#nav{display:none}@page{size:1920px 1080px;margin:0}}
+
+:root{--night:#150d29;--night2:#1f1540;--vio:#6c63ff;--vio2:#3d31e8;--glow:#b7a6ff;--light:#f4f3fb;--paper:#ffffff;--ink:#17142e;--ink2:#514c6b;--mute:#b9b1d8;--line:rgba(183,166,255,.26)}
+section{padding:100px 128px 150px;font-family:'Inter',Arial,sans-serif;font-size:26px;line-height:1.38;color:var(--ink);background:var(--light)}
+section.dark{color:#f1effb;background:linear-gradient(28deg,#150d29 0%,#170f2f 46%,#2b1f78 78%,#5a4fe6 100%)}
+section.light{background:linear-gradient(28deg,#f4f3fb 0%,#f4f3fb 58%,#cfc7ff 100%)}
+section.vio{color:#ffffff;background:linear-gradient(135deg,#8f86ff 0%,#6c63ff 42%,#3d31e8 100%)}
+h1,h2,h3,.num,.big{font-family:'Microgramma FTH','Inter',Arial,sans-serif;font-weight:400;text-transform:uppercase;margin:0}
+h1{font-size:64px;line-height:1.1;letter-spacing:.01em}
+h2{font-size:48px;line-height:1.14;letter-spacing:.01em;margin-top:26px}
+h3{font-size:28px;line-height:1.2;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{display:inline-block;font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:.08em;text-transform:uppercase;padding:10px 22px;border-radius:999px;border:1px solid var(--line);color:var(--vio2);background:rgba(255,255,255,.6)}
+.dark .eyebrow,.vio .eyebrow{color:#e6e1ff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
+.lead{font-size:32px;line-height:1.34;color:var(--ink2);margin-top:22px;max-width:1280px}
+.dark .lead,.vio .lead{color:#d9d3f3}
+.acc{color:var(--vio)}.dark .acc{color:var(--glow)}
+.row{display:flex;gap:28px;margin-top:44px}
+.fill{min-height:520px}.half{min-height:236px}
+.inter{font-family:'Inter',Arial,sans-serif;font-weight:600;text-transform:none;letter-spacing:0}
+.col{flex:1;display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{flex:1;background:var(--paper);border-radius:30px;padding:30px 32px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.dark .card{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.vio .card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.card .txt{font-size:25px;line-height:1.36;color:var(--ink2)}
+.dark .card .txt,.vio .card .txt{color:#d9d3f3}
+.tag{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:.06em;color:var(--vio)}
+.dark .tag,.vio .tag{color:var(--glow)}.vio .tag{color:#ffffff}
+.num{font-size:64px;line-height:1;color:var(--vio2);white-space:nowrap}
+.dark .num{color:#ffffff}.vio .num{color:#ffffff}
+.nu{display:flex;align-items:flex-end;gap:16px}
+.unit{font-family:'Inter',Arial,sans-serif;font-size:30px;line-height:1.25;font-weight:600;color:var(--vio2);white-space:nowrap}
+.unit.midu{font-size:26px}
+.dark .unit,.vio .unit,.glass .unit{color:#ffffff}
+.mid{font-family:'Microgramma FTH','Inter',Arial,sans-serif;font-size:46px;line-height:1;text-transform:uppercase;color:var(--vio2)}
+.dark .mid,.vio .mid{color:#ffffff}
+
+ul{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:10px}
+li{font-size:25px;line-height:1.34;color:var(--ink2)}
+.dark li,.vio li{color:#dcd6f5}
+.ph{border-radius:30px;background:linear-gradient(140deg,#2a1d5c 0%,#4a3fd6 55%,#8f86ff 100%);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px 26px;min-height:120px;min-width:0;color:#ffffff}
+.light .ph{background:linear-gradient(140deg,#dcd8ff 0%,#b7a6ff 60%,#8f86ff 100%);color:#1c1136}
+.ph .pn{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:.08em}
+.ph .pc{font-size:24px;line-height:1.25}
+.shot{border-radius:30px;object-fit:cover;display:block}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.scrim{position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(21,13,41,.96) 0%,rgba(21,13,41,.86) 38%,rgba(61,49,232,.28) 72%,rgba(21,13,41,.1) 100%)}
+.front{position:absolute;left:128px;top:100px;width:1664px}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:.06em;color:#8a84a6}
+.dark .foot,.vio .foot{color:#c9c2e8}
+.line{height:1px;background:var(--line);margin:8px 0}
+.kv{display:flex;justify-content:space-between;gap:20px;font-size:26px;padding:11px 0;border-bottom:1px solid var(--line)}
+p.kvn{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:27px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{font-size:24px;padding:10px 20px;border-radius:999px;background:rgba(108,99,255,.12);color:var(--vio2)}
+.dark .chip{background:rgba(255,255,255,.1);color:#ffffff;border:1px solid var(--line)}
+.vio .chip{background:rgba(255,255,255,.16);color:#ffffff}
+.big{font-size:56px;line-height:1.1}
+.quote{font-family:'Microgramma FTH','Inter',Arial,sans-serif;text-transform:uppercase;font-size:44px;line-height:1.2}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.row>*{animation:rise .6s both}.row>*:nth-child(2){animation-delay:.1s}.row>*:nth-child(3){animation-delay:.2s}.row>*:nth-child(4){animation-delay:.3s}
+
+/* стекло как на референсах: светлое, матовое, с тонкой светлой кромкой */
+.glass{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0;padding:30px 32px;border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.13) 100%);border:1px solid rgba(255,255,255,.58);box-shadow:0 24px 60px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);color:#ffffff}
+.glass .tag,.glass .num,.glass .mid,.glass h3{color:#ffffff}
+.glass .txt{font-size:25px;line-height:1.36;color:#ffffff}
+.svcname{font-size:25px;line-height:1.3;font-weight:600;color:var(--ink)}
+</style></head><body><div id="stage"><section id="cover" class="dark" lang="ru" data-transition="fade">
+<img loading="lazy" decoding="async" class="bg" src="img/f01.jpg" alt="Съёмочный павильон сверху: освещённые декорации и автомобиль на циклораме"><div style="position:absolute;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(12,12,16,.62) 0%,rgba(12,12,16,.4) 34%,rgba(12,12,16,0) 66%);top:50%;left:50%;transform:translate(-50%, -50%)"></div>
+<div class="front"><p style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:150px;line-height:.9;margin-top:70px;color:#ffffff;transform:translate(0, -123px)">α</p>
+<p class="eyebrow" style="transform:translate(1106px, 797px)">Креативный центр · Алматы</p>
+<h1 style="margin-top:20px;max-width:1560px;color:#ffffff;transform:translate(0, -11px)">ALFA на базе Farabi tech Hub</h1>
+<p class="lead" style="max-width:900px;color:#ffffff">События, шоу и съёмки для брендов под ключ. По закону о рекламе, на государственном языке, в срок.</p></div>
+
+
+</section>
+<section id="summary" class="dark" lang="ru" data-transition="fade">
+<img loading="lazy" decoding="async" class="bg" src="img/f31.jpg" alt="Оператор за кинокамерой на съёмочной площадке">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(12,12,16,.55) 0%,rgba(12,12,16,.12) 40%,rgba(12,12,16,.3) 62%,rgba(12,12,16,.7) 100%)"></div>
+<div class="front" style="display:block">
+<h1 style="margin-top:34px;font-size:64px;width:1680px;font-style:normal;line-height:1.14;letter-spacing:0.5px;transform:translate(0, 242px)" data-fit="grow">Реклама, сделанная в Казахстане</h1>
+</div>
+<div style="position:absolute;left:128px;top:560px;width:1664px;display:flex;gap:28px">
+<div class="glass" style="min-height:300px"><p class="tag">ПРОБЛЕМА</p><p class="num" style="font-size:64px">79</p><p class="txt">нарушений закона о рекламе за первое полугодие 2025 года. Годом ранее было 5.</p></div>
+<div class="glass" style="min-height:300px"><p class="tag">РЕШЕНИЕ</p><div class="nu"><p class="num" style="font-size:64px">10 800</p><p class="unit">м²</p></div><p class="txt">Студия, сцена, зал, типография и команда по одному адресу в Алматы.</p></div>
+<div class="glass" style="min-height:300px"><p class="tag">РЕЗУЛЬТАТ</p><div class="nu"><p class="num" style="font-size:64px">10</p><p class="unit">млрд ₸</p></div><p class="txt">в год. Цель: 7% рекламного рынка Казахстана. Бюджеты остаются в стране.</p></div>
+</div>
+<div class="foot"><p>02 / 30</p></div>
+
+</section>
+<section id="problem" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">01 · Проблема</p><h2>Низкая компетентность исполнителей рекламного рынка</h2>
+<div class="row fill"><div class="col" style="flex:1.25">
+<div class="card"><p class="tag">01</p><p class="txt">За последние 7 лет рынок насыщен исполнителями без профильного образования и квалификации.</p></div>
+<div class="card"><p class="tag">02</p><p class="txt">Низкий порог входа: после краткосрочных курсов берут заказы, требующие профессиональной подготовки.</p></div>
+</div><div class="col" style="flex:1.25">
+<div class="card"><p class="tag">03</p><p class="txt">Квалифицированные специалисты вытеснены ценовой конкуренцией и остаются в тени.</p></div>
+<div class="card"><p class="tag">04</p><p class="txt">Заказчик не может отличить профессионала от самоучки до начала работ.</p></div>
+</div><img loading="lazy" decoding="async" class="shot" src="img/f02.jpg" alt="Съёмочная группа у осветительного прибора в тёмной студии" style="width:497px;height:520px;flex:none"></div>
+<div class="foot"><p>03 / 30</p></div>
+
+</section>
+<section id="consequences" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">01 · Проблема</p><h2>К чему это привело</h2><div class="row half" style="margin-top:40px"><div class="card" style="padding:24px 26px"><p class="tag">01</p><p class="txt">Нет экспертизы рекламных материалов до выхода</p></div><div class="card" style="padding:24px 26px"><p class="tag">02</p><p class="txt">Нет системы управления проектами у исполнителя</p></div><div class="card" style="padding:24px 26px"><p class="tag">03</p><p class="txt">Срывы съёмок, сроков и бюджетов</p></div><div class="card" style="padding:24px 26px"><p class="tag">04</p><p class="txt">Слабое качество коммуникаций, в том числе на государственном языке</p></div></div><div class="row half" style="margin-top:28px"><div class="card" style="padding:24px 26px"><p class="tag">05</p><p class="txt">Стереотипы и провокации вместо креативных решений</p></div><div class="card" style="padding:24px 26px"><p class="tag">06</p><p class="txt">Бесконтрольное применение искусственного интеллекта</p></div><div class="card" style="padding:24px 26px"><p class="tag">07</p><p class="txt">Систематические нарушения закона о рекламе</p></div><div class="card" style="padding:24px 26px"><p class="tag">08</p><p class="txt">Неспособность к антикризисному реагированию</p></div></div>
+<div class="foot"><p>04 / 30</p></div>
+
+</section>
+<section id="cases" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">01 · Факты</p><h2>Шесть кампаний, которые пришлось <span class="acc">отзывать</span></h2><div class="row half" style="margin-top:36px"><div class="card"><h3>7Days, 2026</h3><p class="txt">Бойкот бренда после признания режиссёра ролика, что он знает Казахстан по фильму «Борат».</p></div><div class="card"><h3>Shoqan, 2026</h3><p class="txt">Отечественная марка одежды удалила ролик с образом Бората под давлением критики.</p></div><div class="card"><h3>MIXIT, 2026</h3><p class="txt">Сгенерированный нейросетью ролик со взрывом в центре Астаны удалён, компания извинилась.</p></div></div><div class="row half" style="margin-top:28px"><div class="card"><h3>Купи токалке чемодан, 2024</h3><p class="txt">Кампания снята со всех площадок после критики Министерства культуры и информации.</p></div><div class="card"><h3>BI Group</h3><p class="txt">Публикация об ошибке в казахском тексте рекламы набрала почти 180 тысяч просмотров. Надпись обязались заменить.</p></div><div class="card"><h3>Блогеры, 2025</h3><p class="txt">АФМ установило 34 блогеров, рекламировавших онлайн-казино. 11 привлечены к ответственности.</p></div></div>
+<div class="foot"><p>05 / 30</p></div>
+
+</section>
+<section id="numbers" class="vio" lang="ru" data-transition="fade">
+<p class="eyebrow">01 · Цена ошибки</p><h2>Нарушений стало в 16 раз больше</h2>
+<div class="row" style="margin-top:50px">
+<div class="card"><p class="tag">НАРУШЕНИЯ ЗАКОНА О РЕКЛАМЕ</p><div class="nu"><p class="num">79</p><p class="unit">против 5</p></div><p class="txt">Первое полугодие 2025 года против того же периода годом ранее.</p></div>
+<div class="card"><p class="tag">ШТРАФЫ</p><div class="nu"><p class="num">16,2</p><p class="unit">млн ₸</p></div><p class="txt">За первое полугодие 2025 года. Годом ранее было менее 775 тысяч тенге.</p></div>
+</div>
+<div class="row" style="margin-top:28px">
+<div class="card"><h3>Культура отмены</h3><p class="txt">В случае Shoqan удаление ролика не остановило резонанс и призывы к бойкоту.</p></div>
+<div class="card"><h3>Ужесточение регулирования</h3><p class="txt">АФМ предложило приравнять рекламу онлайн-казино к финансовым пирамидам.</p></div>
+</div>
+<div class="foot"><p>06 / 30</p></div>
+
+</section>
+<section id="missed" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">02 · Упущенная выгода</p><h2>Бюджеты на рекламу <span class="acc">уходят за рубеж</span></h2><p class="lead">Крупные бренды передают производство российским и зарубежным подрядчикам.</p>
+<div class="row fill" style="margin-top:36px">
+<div class="card"><p class="tag">ПОЧЕМУ</p><ul><li>Местные исполнители не управляют проектом по стандартам заказчика</li><li>Не соблюдаются сроки, бюджет и договорённости</li><li>Заказчик не получает гарантий исполнения</li><li>Срыв съёмки обходится дороже, чем проверенный зарубежный подрядчик</li></ul></div>
+<div class="card"><p class="tag">ЧТО МЫ УПУСКАЕМ</p><ul><li>Бюджеты на производство уходят из страны</li><li>Отечественные студии не получают крупных заказов</li><li>Не формируются продюсеры и команды международного уровня</li><li>Квалифицированные специалисты покидают рынок</li></ul></div>
+<img loading="lazy" decoding="async" class="shot" src="img/f04.jpg" alt="Человек со спины и кофры с аппаратурой у окна аэропорта, за стеклом самолёт" style="width:460px;height:520px;flex:none">
+</div>
+<div class="foot"><p>07 / 30</p></div>
+
+</section>
+<section id="impact" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">03 · Последствия</p><h2>Кто за это платит</h2>
+<div class="row fill" style="margin-top:40px">
+<div class="card"><h3>Бренды</h3><ul><li>Затраты на отозванные кампании и повторное производство</li><li>Падение продаж из-за бойкотов</li><li>Долгий ущерб репутации</li><li>Рост расходов на зарубежных подрядчиков</li></ul></div>
+<div class="card"><h3>Рекламный рынок</h3><ul><li>Статус рынка с низким качеством исполнения</li><li>Сокращение доходов отечественных студий</li><li>Демпинг и уход специалистов</li><li>Замкнутый круг: нет заказов, нет опыта</li></ul></div>
+<div class="card"><h3>Государство и общество</h3><ul><li>Ужесточение регулирования для всех участников</li><li>Недополученные налоги и рабочие места</li><li>Падение доверия к рекламе и брендам</li><li>Внешние стереотипы о стране без своего контента</li></ul></div>
+</div>
+<div class="foot"><p>08 / 30</p></div>
+
+</section>
+<section id="solution" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">04 · Решение</p><h2>ALFA: креативный центр <span class="acc">полного цикла</span></h2><p class="lead">Мероприятия под ключ: от концепции до итогового отчёта. Площадки, сцена, студия, типография и команда по одному адресу.</p><div class="row half" style="margin-top:34px"><div style="flex:none;width:536px;display:flex;flex-direction:column;gap:12px"><img loading="lazy" decoding="async" class="shot" src="img/f05.jpg" alt="Павильон с декорациями, операторский кран и съёмочная группа" style="width:536px;height:202px"><h3>Продакшн-студия</h3></div><div style="flex:none;width:536px;display:flex;flex-direction:column;gap:12px"><img loading="lazy" decoding="async" class="shot" src="img/f10.jpg" alt="Комик на сцене небольшого зала, за ним ряды кресел и балкон" style="width:536px;height:202px"><h3>Стендап-центр</h3></div><div style="flex:none;width:536px;display:flex;flex-direction:column;gap:12px"><img loading="lazy" decoding="async" class="shot" src="img/f12.jpg" alt="Конференц-зал с рядами стульев и экраном" style="width:536px;height:202px"><h3>Ивент-спейс</h3></div></div><div class="row half" style="margin-top:28px"><div class="ph" style="flex:1;min-height:250px"><p class="pn">04 · ФОТО 14</p><h3>Стритфуд</h3></div><div style="flex:none;width:536px;display:flex;flex-direction:column;gap:12px"><img loading="lazy" decoding="async" class="shot" src="img/f15.jpg" alt="Белый шоу-рум с подсветкой, сенсорными столами и посетителями" style="width:536px;height:202px"><h3>Шоу-румы</h3></div><div style="flex:none;width:536px;display:flex;flex-direction:column;gap:12px"><img loading="lazy" decoding="async" class="shot" src="img/f16.jpg" alt="Выставочный павильон с рядами стендов, вид с галереи" style="width:536px;height:202px"><h3>Выставочный павильон</h3></div></div>
+<div class="foot"><p>09 / 30</p></div>
+
+</section>
+<section id="venues" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">04 · Площадки</p><h2>Зал, сцена и студия <span class="acc">уже есть</span></h2>
+<div class="row fill" style="margin-top:36px">
+<div class="col" style="flex:1.15;justify-content:space-between"><div><div class="nu"><p class="num" style="font-size:64px">10 800</p><p class="unit">м²</p></div><p class="lead">Аренда на стороне не нужна.</p></div>
+<div class="chips"><p class="chip">Семь площадок по одному адресу</p><p class="chip">От 140 до 1 500 м²</p><p class="chip">До 500 гостей в зале</p></div></div>
+<div class="col"><div class="kv"><p>Аэрохаб</p><p class="kvn">3 000 м²</p></div><div class="kv"><p>Офисы и переговорные</p><p class="kvn">2 185 м²</p></div><div class="kv"><p>Продакшн-студия 24/7</p><p class="kvn">1 500 м²</p></div><div class="kv"><p>Индустриальная зона</p><p class="kvn">1 500 м²</p></div><div class="kv"><p>Ивент-спейс</p><p class="kvn">1 304 м²</p></div></div><div class="col"><div class="kv"><p>Лаборатории КазНУ</p><p class="kvn">420 м²</p></div><div class="kv"><p>Стритфуд</p><p class="kvn">300 м²</p></div><div class="kv"><p>Тех хаб</p><p class="kvn">280 м²</p></div><div class="kv"><p>Стендап-центр</p><p class="kvn">240 м²</p></div><div class="kv"><p>Шоу-рум</p><p class="kvn">140 м²</p></div></div>
+</div>
+<div class="foot"><p>10 / 30</p></div>
+
+</section>
+<section id="studio" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">Решение · 1 из 6</p><h2>Продакшн-студия</h2><p class="lead">1 500 м², работает 24/7. Три декорации в одном зале снимаются в один день.</p>
+<div class="row fill" style="margin-top:30px">
+<div class="col" style="flex:.95"><ul><li>Любая локация под одной крышей: квартира, магазин, улица, автомобиль на циклораме</li><li>Погода, свет и время суток под контролем: дождь и ночь в павильоне</li><li>Предметная съёмка: высокоскоростная камера на роботизированной руке</li><li>Операторский кран, тележка на рельсах, режиссёрский пост и костюмерная</li></ul></div>
+<div class="col" style="flex:1.25"><img loading="lazy" decoding="async" class="shot" src="img/f05.jpg" alt="Павильон с декорациями, операторский кран и съёмочная группа" style="width:930px;height:270px;flex:none">
+<div style="display:flex;gap:18px"><img loading="lazy" decoding="async" class="shot" src="img/f06.jpg" alt="Декорация юрты изнутри, актёры за дастарханом, над ними софтбокс" style="width:219px;height:120px;flex:none"><img loading="lazy" decoding="async" class="shot" src="img/f07.jpg" alt="Ночная улица под дождём в павильоне, люди с зонтами" style="width:219px;height:120px;flex:none"><img loading="lazy" decoding="async" class="shot" src="img/f08.jpg" alt="Всплеск воды над бутылкой на столе, камера на роботизированной руке" style="width:219px;height:120px;flex:none"><img loading="lazy" decoding="async" class="shot" src="img/f09.jpg" alt="Проход между стеллажами в декорации супермаркета" style="width:219px;height:120px;flex:none"></div></div>
+</div>
+<div class="foot"><p>11 / 30</p></div>
+
+</section>
+<section id="standup" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">Решение · 2 из 6</p><h2>Стендап-центр</h2><p class="lead">240 м², зал на 250 мест: 220 в партере и 30 на балконе.</p>
+<div class="row fill" style="margin-top:34px">
+<img loading="lazy" decoding="async" class="shot" src="img/f10.jpg" alt="Комик на сцене небольшого зала, за ним ряды кресел и балкон" style="width:599px;height:520px;flex:none">
+<img loading="lazy" decoding="async" class="shot" src="img/f11.jpg" alt="Комик с микрофоном на сцене, зрители смеются" style="width:599px;height:520px;flex:none">
+<div class="col" style="flex:.9"><div class="card"><div class="nu"><p class="mid">9</p><p class="unit midu">на</p><p class="mid">3</p><p class="unit midu">м</p></div><p class="txt">Сцена, свет для шоу и съёмок</p></div>
+<div class="card"><div class="nu"><p class="mid">3</p><p class="unit midu">дня в неделю</p></div><p class="txt">Шоу резидентов: 12 проектов и 25 авторов. Встраивание бренда, запись и нарезки.</p></div></div>
+</div>
+<div class="foot"><p>12 / 30</p></div>
+
+</section>
+<section id="eventspace" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">Решение · 3 из 6</p><h2>Ивент-спейс</h2><p class="lead">1 304 м², до 500 человек.</p>
+<div class="row fill" style="margin-top:34px">
+<img loading="lazy" decoding="async" class="shot" src="img/f12.jpg" alt="Конференц-зал с рядами стульев и экраном" style="width:616px;height:520px;flex:none">
+<img loading="lazy" decoding="async" class="shot" src="img/f13.jpg" alt="Спикер на сцене с фиолетовым экраном, зрители со спины" style="width:616px;height:520px;flex:none">
+<div class="col" style="flex:1"><div class="card"><h3>Оснащение</h3><p class="txt">Сцена, LED-экран, свет и звук. Рассадка под формат события.</p></div>
+<div class="card"><h3>Форматы</h3><p class="txt">Конференции, форумы, презентации, корпоративные события.</p></div></div>
+</div>
+<div class="foot"><p>13 / 30</p></div>
+
+</section>
+<section id="three" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">Решение · 4, 5 и 6 из 6</p><h2>Стритфуд, шоу-румы и выставочный павильон</h2><div class="row fill" style="margin-top:36px">
+<div class="col"><div class="ph" style="min-height:330px"><p class="pn">ФОТО 14</p><p class="pc">Трёхэтажный стритфуд вечером</p></div><h3 style="margin-top:8px">Стритфуд</h3><p class="txt" style="font-size:25px">300 м², три этажа. Около 200 мест в тепле круглый год и 150 летом на улице. Кейтеринг на событиях.</p></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f15.jpg" alt="Белый шоу-рум с подсветкой, сенсорными столами и посетителями" style="width:536px;height:330px;flex:none"><h3 style="margin-top:8px">Шоу-румы</h3><p class="txt" style="font-size:25px">140 м² для показа продукта вживую: экспозиция, сенсорные столы и экраны, зона проб.</p></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f16.jpg" alt="Выставочный павильон с рядами стендов, вид с галереи" style="width:536px;height:330px;flex:none"><h3 style="margin-top:8px">Выставочный павильон</h3><p class="txt" style="font-size:25px">1 500 м² для выставок и отраслевых форумов.</p></div>
+</div>
+<div class="foot"><p>14 / 30</p></div>
+
+</section>
+<section id="services" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">Решение · Услуги</p><h2>Что мы делаем: 11 услуг <span class="acc">у одного исполнителя</span></h2><div class="row" style="margin-top:38px"><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">01</p><p class="svcname">Деловые мероприятия</p></div><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">02</p><p class="svcname">Запуски и презентации</p></div><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">03</p><p class="svcname">Корпоративные мероприятия</p></div><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">04</p><p class="svcname">Брендирование и оформление</p></div></div><div class="row" style="margin-top:24px"><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">05</p><p class="svcname">Типография</p></div><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">06</p><p class="svcname">Кейтеринг</p></div><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">07</p><p class="svcname">Бренд-активации</p></div><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">08</p><p class="svcname">Международные проекты</p></div></div><div class="row" style="margin-top:24px"><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">09</p><p class="svcname">Диджитал-маркетинг</p></div><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">10</p><p class="svcname">Стратегии</p></div><div class="card" style="padding:22px 24px;gap:8px"><p class="tag">11</p><p class="svcname">Аналитика аудитории</p></div><div style="flex:1"></div></div>
+<div class="foot"><p>15 / 30</p></div>
+
+</section>
+<section id="turnkey" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">Что мы делаем · 01–03</p><h2>Мероприятия под ключ</h2><div class="row fill" style="margin-top:30px">
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f17.jpg" alt="Панельная дискуссия на сцене, на переднем плане телекамера" style="width:536px;height:200px;flex:none"><p class="tag" style="margin-top:6px">01</p><h3>Деловые мероприятия</h3><p class="txt" style="font-size:25px;color:#d9d3f3">Конференции, форумы и круглые столы.</p><ul><li>Программа и сценарий</li><li>Регистрация и бейджи</li><li>Трансляция и запись</li></ul></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f18.jpg" alt="Ведущий открывает новинку на подиуме, журналисты снимают" style="width:536px;height:200px;flex:none"><p class="tag" style="margin-top:6px">02</p><h3>Запуски и презентации</h3><p class="txt" style="font-size:25px;color:#d9d3f3">Показ новинки гостям, прессе и блогерам.</p><ul><li>Зона проб и экспозиция</li><li>Связь от Kcell для демонстраций</li><li>Ролик и нарезки для соцсетей</li></ul></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f19.jpg" alt="Банкетный зал с круглыми столами и гостями" style="width:536px;height:200px;flex:none"><p class="tag" style="margin-top:6px">03</p><h3>Корпоративные мероприятия</h3><p class="txt" style="font-size:25px;color:#d9d3f3">Праздники, награждения и встречи команды.</p><ul><li>Ведущие и артисты, резиденты</li><li>Оформление в стиле компании</li><li>Кейтеринг, фото и видео</li></ul></div>
+</div>
+<div class="foot"><p>16 / 30</p></div>
+
+</section>
+<section id="craft" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">Что мы делаем · 04–06</p><h2>Оформление, печать и питание <span class="acc">без подрядчиков</span></h2><div class="row fill" style="margin-top:34px">
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f20.jpg" alt="Рабочий натягивает тёмный баннер пресс-волла" style="width:536px;height:250px;flex:none"><p class="tag">04</p><h3>Брендирование</h3><ul><li>Оформление зала и сцены, фотозона</li><li>Стенды: концепция, проект, изготовление</li><li>Навигация, монтаж и демонтаж</li></ul></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f21.jpg" alt="Сотрудники типографии у широкоформатного принтера" style="width:536px;height:250px;flex:none"><p class="tag">05</p><h3>Типография</h3><ul><li>Баннеры, буклеты, бейджи, приглашения</li><li>Фирменная упаковка и сувениры</li><li>Мерч: футболки, шопперы, кепки</li></ul></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f22.jpg" alt="Официант у фуршетного стола с выпечкой и цветами" style="width:536px;height:250px;flex:none"><p class="tag">06</p><h3>Кейтеринг</h3><ul><li>Кофе-брейки</li><li>Фуршеты</li><li>Банкеты</li></ul></div>
+</div>
+<div class="foot"><p>17 / 30</p></div>
+
+</section>
+<section id="reach" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">Что мы делаем · 07, 08, 11</p><h2>Бренд, делегации и данные</h2><div class="row fill" style="margin-top:40px">
+<div class="card"><p class="tag">07</p><h3>Бренд-активации</h3><div class="nu"><p class="mid" style="margin-top:6px">69</p><p class="unit midu">мест для бренда</p></div><ul><li>6 площадок: экран, пресс-волл, кафедра, задник сцены</li><li>Встраивание в шоу резидентов</li><li>Дегустации и зоны проб</li><li>Отчёт с цифрами</li></ul></div>
+<div class="card"><p class="tag">08</p><h3>Международные проекты</h3><p class="txt">Приём зарубежных делегаций и партнёров.</p><ul><li>Программа визита</li><li>Деловые встречи и презентации на площадках хаба</li><li>Фото- и видеоотчёт</li></ul></div>
+<div class="card"><p class="tag">11</p><h3>Аналитика аудитории</h3><p class="txt">На обезличенных данных партнёра Kcell.</p><ul><li>Портрет целевой аудитории</li><li>Прогноз охвата до события</li><li>Фактический результат после</li><li>Услуга дополнительная, стоимость отдельно</li></ul></div>
+</div>
+<div class="foot"><p>18 / 30</p></div>
+
+</section>
+<section id="digital" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">Что мы делаем · 09, 10</p><h2>Диджитал-маркетинг и стратегии</h2><div class="row fill" style="margin-top:38px">
+<div class="card" style="flex:1.15"><p class="tag">09 · ДИДЖИТАЛ-МАРКЕТИНГ</p><div class="nu"><p class="num" style="font-size:64px">12,3</p><p class="unit">млн подписчиков</p></div><p class="txt">у 25 медиаличностей. 4 аккаунта с аудиторией от 1,37 до 1,89 млн.</p><ul><li>План продвижения до, во время и после события</li><li>Ролики, нарезки и фото для соцсетей</li><li>Отечественные платформы и финтех-экосистемы (Halyk Bank) вместо иностранных</li><li>Отчёт по охвату и вовлечённости</li></ul></div>
+<div class="card"><p class="tag">10 · СТРАТЕГИИ</p><h3>Маркетинговая</h3><p class="txt">Рынок и конкуренты, аудитория, позиционирование, каналы, показатели.</p><h3>Коммуникационная</h3><p class="txt">Ключевые сообщения, тон, план коммуникаций, антикризисное реагирование.</p><h3>Бренд-стратегия</h3><p class="txt">Платформа бренда, ценности, обещание, визуальный и словесный образ.</p></div>
+</div>
+<div class="foot"><p>19 / 30</p></div>
+
+</section>
+<section id="newprojects" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">Решение · Новые проекты</p><h2>Что мы создаём</h2><div class="row fill" style="margin-top:34px;gap:28px">
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f23.jpg" alt="Девушка снимает ролик на телефон с кольцевой лампой, рядом наставница" style="width:395px;height:230px;flex:none"><h3>UGC-академия</h3><p class="txt" style="color:#d9d3f3;font-size:25px">Школа авторов пользовательского контента для брендов.</p><ul><li>Съёмка, сценарий и монтаж</li><li>Закон о рекламе и государственный язык</li><li>База проверенных авторов</li></ul></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f24.jpg" alt="Пятеро комиков смеются за кулисами" style="width:395px;height:230px;flex:none"><h3>Сборные по стендапу</h3><p class="txt" style="color:#d9d3f3;font-size:25px">Команды комиков из резидентов стендап-центра.</p><ul><li>События брендов и корпоративы</li><li>Турниры и гастроли</li><li>Совместные проекты с брендами</li></ul></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f25.jpg" alt="Диктор у микрофона и звукорежиссёр за пультом" style="width:395px;height:230px;flex:none"><h3>Саунд-бар</h3><p class="txt" style="color:#d9d3f3;font-size:25px">Собственные звуки и музыка для рекламы.</p><ul><li>Аудиологотип, джинглы, сведение</li><li>Озвучка, в том числе на казахском</li><li>Библиотека звуков с чистыми правами</li></ul></div>
+<div class="col"><img loading="lazy" decoding="async" class="shot" src="img/f32.jpg" alt="Экран платформы MetaFrame: галерея сгенерированных кадров и поле для промпта" style="width:395px;height:230px;flex:none"><h3>Агрегатор генеративных моделей</h3><p class="txt" style="color:#d9d3f3;font-size:25px">Своя платформа MetaFrame: фото и видео в одном окне.</p><ul><li>Интерфейс на казахском и русском</li><li>Простой интерфейс для бизнеса</li><li>Цены на 20% ниже, чем в Higgsfield</li></ul></div>
+</div>
+<div class="foot"><p>20 / 30</p></div>
+
+</section>
+<section id="why" class="vio" lang="ru" data-transition="fade">
+<p class="eyebrow">05 · Почему мы</p><h2 style="font-size:64px">Пять причин</h2><div class="row" style="margin-top:60px"><div class="card"><p class="num" style="font-size:64px">01</p><p class="txt" style="color:#ffffff;font-size:27px">Опыт встречи и организации высоких гостей</p></div><div class="card"><p class="num" style="font-size:64px">02</p><p class="txt" style="color:#ffffff;font-size:27px">Наши партнёры</p></div><div class="card"><p class="num" style="font-size:64px">03</p><p class="txt" style="color:#ffffff;font-size:27px">Построенный менеджмент</p></div><div class="card"><p class="num" style="font-size:64px">04</p><p class="txt" style="color:#ffffff;font-size:27px">Точные измерения на данных Kcell</p></div><div class="card"><p class="num" style="font-size:64px">05</p><p class="txt" style="color:#ffffff;font-size:27px">Отечественные рекламные платформы вместе с Halyk Bank</p></div></div>
+<div class="foot"><p>21 / 30</p></div>
+
+</section>
+<section id="guests" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">Почему мы · 1 из 5</p><h2>Опыт встречи <span class="acc">высоких гостей</span></h2><p class="lead">19 марта 2026 года: официальное открытие с участием Главы государства.</p>
+<div class="row" style="margin-top:34px">
+<div class="card"><p class="num">168</p><p class="txt">мероприятий прошло в хабе за два года</p></div>
+<div class="card"><p class="num">39</p><p class="txt">выставок и презентаций</p></div>
+<div class="card"><p class="num">25</p><p class="txt">бизнес- и IT-форумов</p></div>
+<div class="card"><p class="num">65</p><p class="txt">молодёжных событий</p></div>
+</div>
+<div class="chips" style="margin-top:30px"><p class="chip">Чемпионат мира FIDE среди студентов</p><p class="chip">Global Hack Atom 2026</p><p class="chip">AppSecFest 2026</p><p class="chip">SCIENCE 0+</p><p class="chip">Space Days Kazakhstan</p></div>
+<div class="foot"><p>22 / 30</p></div>
+
+</section>
+<section id="partners" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">Почему мы · 2 из 5</p><h2>Наши партнёры: <span class="acc">Жайдарман</span> и резиденты</h2><div class="row fill" style="margin-top:36px">
+<div class="col" style="flex:1.1"><img loading="lazy" decoding="async" class="shot" src="img/f26.jpg" alt="Большая сцена шоу с цветным светом и полным залом" style="width:857px;height:260px;flex:none">
+<div class="card"><h3>Қазақша КВН</h3><p class="txt">Ядро креативного центра: аудитория до 20 млн, более 20 игр в год. 12 проектов-резидентов, 25 комиков, актёров и авторов.</p></div></div>
+<div class="col"><div class="card"><div class="nu"><p class="num" style="font-size:64px">12,3</p><p class="unit">млн</p></div><p class="txt">подписчиков суммарно у 25 медиаличностей</p></div>
+<div style="display:flex;gap:18px"><div class="card"><div class="nu"><p class="mid">9,9</p><p class="unit midu">млн</p></div><p class="txt">у первой десятки, 81% аудитории</p></div><div class="card"><p class="mid">4</p><p class="txt">аккаунта больше 1 млн, крупнейший 1,89 млн</p></div></div>
+<p class="tag">Подписчики Instagram на 24.11.2026. У каждого из топ-10 от 474 тыс.</p></div>
+</div>
+<div class="foot"><p>23 / 30</p></div>
+
+</section>
+<section id="management" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">Почему мы · 3 из 5</p><h2>Построенный менеджмент</h2><p class="lead">Управление проектами по стандартам международных партнёров: сроки, бюджет, договорённости.</p><div class="row fill" style="margin-top:32px">
+<div class="col" style="flex:.9"><img loading="lazy" decoding="async" class="shot" src="img/kuka.jpg" alt="Промышленный робот KUKA в лаборатории хаба" style="width:100%;height:230px"><img loading="lazy" decoding="async" class="shot" src="img/super.jpg" alt="Суперкомпьютерный центр Farabi за стеклянной стеной" style="width:100%;height:230px"></div>
+<div class="card"><p class="tag">МЕЖДУНАРОДНЫЙ ОПЫТ</p><ul><li>ZTE (Китай): лаборатория на площадке хаба, сети 4G и 5G, обучение и сертификация</li><li>Ericsson (Швеция): резидент и технологический партнёр</li><li>KUKA (Германия): роботы центра «FARABI ROBOTICS»</li><li>Qingdao Aucma (Китай): поставка суперкомпьютера</li></ul></div>
+<div class="card"><p class="tag">FARABI OS</p><h3>Своя операционная система бизнес-процессов</h3><p class="txt">Все проекты хаба ведутся в единой системе. Задачи, сроки, бюджеты и ответственные под контролем.</p></div>
+</div>
+<div class="foot"><p>24 / 30</p></div>
+
+</section>
+<section id="kcell" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">Почему мы · 4 из 5</p><h2>Точные измерения <span class="acc">на данных Kcell</span></h2><div class="row fill" style="margin-top:36px">
+<div class="col" style="flex:1.05"><img loading="lazy" decoding="async" class="shot" src="img/f27.jpg" alt="Аналитик перед экранами с картой и графиками" style="width:838px;height:300px;flex:none"><ul><li>Обезличенные данные партнёра Kcell</li><li>Портрет аудитории и прогноз охвата до старта кампании</li><li>Экономия на таргетированной рекламе, итог в цифрах после события</li></ul></div>
+<div class="col"><div style="display:flex;gap:18px"><div class="card"><div class="nu"><p class="mid">7</p><p class="unit midu">млн+</p></div><p class="txt">абонентов</p></div><div class="card"><div class="nu"><p class="mid">10</p><p class="unit midu">тыс.+</p></div><p class="txt">корпоративных клиентов</p></div></div>
+<div style="display:flex;gap:18px"><div class="card"><div class="nu"><p class="mid">2,5</p><p class="unit midu">Пбайт</p></div><p class="txt">данных для анализа в Datalake</p></div><div class="card"><div class="nu"><p class="mid">50</p><p class="unit midu">млрд</p></div><p class="txt">событий в сети ежедневно</p></div></div></div>
+</div>
+<div class="foot"><p>25 / 30</p></div>
+
+</section>
+<section id="halyk" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">Почему мы · 5 из 5</p><h2>Отечественные рекламные платформы <span class="acc">вместе с Halyk Bank</span></h2><div class="row" style="margin-top:32px">
+<div class="card"><p class="tag">БРЕНД</p><div class="nu"><p class="mid">365</p><p class="unit midu">дней</p></div><p class="txt">Имя Halyk на здании, в 2ГИС, такси и доставке. Около 230 тыс. покупок в упаковке с именем банка.</p></div>
+<div class="card"><p class="tag">ПЛАТЕЖИ</p><div class="nu"><p class="mid">до 850</p><p class="unit midu">млн ₸</p></div><p class="txt">оборота через банк, от 520 млн ₸. 231–378 тыс. покупок в год, 208–340 тыс. оплат через Halyk QR.</p></div>
+<div class="card"><p class="tag">МЕДИА</p><div class="nu"><p class="mid">12</p><p class="unit midu">выпусков</p></div><p class="txt">снято в здании Halyk. Блогеры и вайнеры, инфоповод в СМИ каждый месяц.</p></div>
+<div class="card"><p class="tag">СОБЫТИЯ</p><div class="nu"><p class="mid">24</p><p class="unit midu">вечера</p></div><p class="txt">Halyk на крыше. Генеральный партнёр всех событий Farabi Hub.</p></div>
+</div>
+<p class="lead" style="margin-top:34px">Планируем перевести размещение рекламы с иностранных платформ на отечественные финтех-экосистемы. Рекламные бюджеты остаются в Казахстане.</p>
+<div class="foot"><p>26 / 30</p></div>
+
+</section>
+<section id="result" class="dark" lang="ru" data-transition="fade">
+<p class="eyebrow">06 · Ожидаемый результат</p><h2>Что получают бренды, рынок и государство</h2><div class="row fill" style="margin-top:36px">
+<div class="card"><h3>Бренды</h3><ul><li>Экспертиза до выхода: закон о рекламе, государственный язык, культурный контекст</li><li>Сроки и бюджет в единой системе Farabi OS</li><li>Всё у одного исполнителя по одному адресу</li><li>Результат в цифрах, расходы ниже зарубежных</li></ul></div>
+<div class="card"><h3>Рекламный рынок</h3><ul><li>Бюджеты на производство остаются в стране</li><li>Студии и команды получают крупные заказы и опыт</li><li>UGC-академия готовит авторов, знающих закон и язык</li><li>Проверенная база авторов и команд</li></ul></div>
+<div class="card"><h3>Государство и общество</h3><ul><li>Меньше нарушений закона о рекламе и отозванных кампаний</li><li>Налоги и рабочие места в креативном секторе</li><li>Свой качественный контент о стране вместо стереотипов</li><li>Реклама переходит на отечественные платформы</li></ul></div>
+</div>
+<div class="foot"><p>27 / 30</p></div>
+
+</section>
+<section id="economy" class="light" lang="ru" data-transition="fade">
+<p class="eyebrow">06 · Экономика</p><h2>Цель: <span class="acc">10 млрд ₸</span> в год</h2><div class="row fill" style="margin-top:38px">
+<div class="col" style="flex:.8"><div class="card"><p class="num" style="font-size:64px">7%</p><p class="txt">рекламного рынка Казахстана. Весь рынок: 143 млрд ₸ (2025).</p></div><img loading="lazy" decoding="async" class="shot" src="img/f29.jpg" alt="Съёмочная группа на площадке у камеры" style="width:654px;height:190px;flex:none"></div>
+<div class="col" style="flex:1.2">
+<div class="card" style="flex:none"><div class="nu"><p class="mid">36,2</p><p class="unit midu">млрд ₸ в год</p></div><p class="txt">бюджет девяти крупнейших заказчиков, четверть рынка.</p></div>
+<div class="card" style="flex:none"><div class="nu"><p class="mid">5,7</p><p class="unit midu">млрд ₸</p></div><p class="txt">диджитал и студия: 114 взносов по 50 млн ₸, это 15,7% бюджета этих заказчиков.</p></div>
+<div class="card" style="flex:none"><div class="nu"><p class="mid">50</p><p class="unit midu">млн ₸ за взнос</p></div><p class="txt">От 0,4% годового бюджета Kaspi до 5,8% бюджета Jusan. Половина стоимости одного ролика по раскрытой цене рынка (100,8 млн ₸).</p></div>
+</div></div>
+<div class="foot"><p>28 / 30</p></div>
+
+</section>
+<section id="agenda" class="vio" lang="ru" data-transition="fade">
+<p class="eyebrow">Итог</p><h2>Где ALFA совпадает с государственной повесткой</h2><div class="row half" style="margin-top:46px"><div class="card"><h3>Закон и порядок</h3><p class="txt" style="color:#ffffff;font-size:27px">Экспертиза рекламы до выхода. Меньше нарушений и отозванных кампаний.</p></div><div class="card"><h3>Государственный язык</h3><p class="txt" style="color:#ffffff;font-size:27px">Проверка текстов и озвучка на казахском. Авторы, обученные работать на нём.</p></div><div class="card"><h3>Креативная экономика</h3><p class="txt" style="color:#ffffff;font-size:27px">Крупные заказы, налоги и рабочие места остаются в стране.</p></div></div><div class="row half" style="margin-top:28px"><div class="card"><h3>Цифровизация и ИИ</h3><p class="txt" style="color:#ffffff;font-size:27px">Измерения на данных Kcell. ИИ в рекламе под контролем экспертизы.</p></div><div class="card"><h3>Образ страны</h3><p class="txt" style="color:#ffffff;font-size:27px">Свой качественный контент вместо внешних стереотипов.</p></div></div>
+<div class="foot"><p>29 / 30</p></div>
+
+</section>
+<section id="contacts" class="dark" lang="ru" data-transition="fade">
+<img loading="lazy" decoding="async" class="bg" src="img/f30.jpg" alt="Здание креативного центра в сумерках">
+<div class="front"><h1 style="margin-top:36px">Контакты</h1>
+<div class="row" style="margin-top:80px;max-width:1150px">
+<div class="glass"><p class="tag">УПРАВЛЯЮЩИЙ</p><h3>Жасулан Сарсенбаев</h3><p class="inter" style="font-size:46px;color:#ffffff">+7 775 837 4140</p></div>
+<div class="glass"><p class="tag">РУКОВОДИТЕЛЬ ПО РАЗВИТИЮ</p><h3>Айгерім Мухим</h3><p class="inter" style="font-size:46px;color:#ffffff">+7 701 220 8921</p></div>
+</div></div>
+
+
+</section>
+</div>
+<div id="nav"><button id="pv" aria-label="Назад">←</button><span id="ct"></span><button id="nx" aria-label="Вперёд">→</button><button id="fs">Во весь экран</button></div>
+<script>
+var S=[].slice.call(document.querySelectorAll('section')),st=document.getElementById('stage'),ct=document.getElementById('ct'),nav=document.getElementById('nav'),i=0;
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+') translate(-50%,-50%)'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('on',j===i);if(Math.abs(j-i)<3)s.querySelectorAll('img').forEach(function(m){m.loading='eager'})});ct.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1))||1)-1);
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')tf()});
+function tf(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+document.getElementById('pv').onclick=function(e){e.stopPropagation();go(i-1)};document.getElementById('nx').onclick=function(e){e.stopPropagation();go(i+1)};document.getElementById('fs').onclick=function(e){e.stopPropagation();tf()};
+st.addEventListener('click',function(e){go(i+(e.clientX<innerWidth*.3?-1:1))});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX;nav.classList.add('show');setTimeout(function(){nav.classList.remove('show')},2500)},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+</script></body></html>
